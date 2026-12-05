@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=75", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "breast-cancer-researcher07"
+version = "0.2.0"
+description = "Research-only multimodal fusion, missingness robustness and ablation evaluation"
+readme = "README.md"
+requires-python = "==3.15.2"
+license = {text = "MIT"}
+authors = [{name = "Researcher 07 Team"}]
+dependencies = [
+  "torch==2.15.0",
+  "numpy>=2.3,<3",
+  "scikit-learn>=1.8,<2",
+  "matplotlib>=3.10,<4",
+  "PyYAML>=6.0.3,<7",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=9,<10"]
+
+[project.scripts]
+researcher07 = "researcher07.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 100

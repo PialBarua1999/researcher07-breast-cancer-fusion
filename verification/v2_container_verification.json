@@ -1,0 +1,35 @@
+{
+  "code_protocol": "Researcher07-v2",
+  "tester_environment": {
+    "python": "3.13.5",
+    "torch": "2.10.0+cpu",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41"
+  },
+  "is_strict_approved_windows_environment": false,
+  "reason": "Tested in accessible Linux container; user must verify on Windows Python 3.15.2 PyTorch 2.15.0+cpu.",
+  "unit_integration_tests": {
+    "passed": 28,
+    "failed": 0
+  },
+  "full_synthetic_demo": {
+    "cases": 466,
+    "unique_patients": 360,
+    "test_cases": 47,
+    "naturally_both_absent": 9,
+    "training_seeds": [
+      13,
+      29,
+      41,
+      53,
+      67
+    ],
+    "models": 7,
+    "test_metric_rows": 70,
+    "forced_missingness_metric_rows": 350,
+    "same_complete_case_denominator": 35,
+    "no_patient_overlap": true,
+    "neither_available_forced_coverage_zero": true,
+    "checkpoint_reload_inference": "PASS",
+    "clinical_validated": false
+  }
+}

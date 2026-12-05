@@ -1,0 +1,5 @@
+case_id,patient_id,label,image_available,clinical_available,image_features,clinical_features,image_probability,clinical_probability,image_model_version,clinical_model_version
+SAMPLE-0001,ANON-0001,1,1,1,"[0.1,0.5]","[0.4,0.9]",0.82,0.74,upstream-image-v1,upstream-clinical-v1
+SAMPLE-0002,ANON-0002,0,1,0,"[-0.3,0.2]",,0.18,,upstream-image-v1,
+SAMPLE-0003,ANON-0003,,0,1,,"[0.0,0.7]",,0.55,,upstream-clinical-v1
+SAMPLE-0004,ANON-0004,1,1,1,,,0.76,0.61,upstream-image-v1,upstream-clinical-v1

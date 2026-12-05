@@ -1,0 +1,21 @@
+experiment_v2:
+  n_patients: 100
+  image_dim: 8
+  clinical_dim: 6
+  missing_image_rate: 0.10
+  missing_clinical_rate: 0.25
+  hidden_dim: 12
+  epochs: 2
+  patience: 2
+  batch_size: 32
+  learning_rate: 0.005
+  modality_dropout_rate: 0.15
+  seeds: [13, 29]
+  dataset_seed: 7
+  split_seed: 1013
+  stress_seed: 2013
+  stress_rates: [0.0, 0.25, 0.50, 0.75, 1.0]
+  target_sensitivity: 0.90
+  threads: 2
+  decision_low: 0.40
+  decision_high: 0.60

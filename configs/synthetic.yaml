@@ -1,0 +1,16 @@
+experiment:
+  n_patients: 360
+  image_dim: 16
+  clinical_dim: 8
+  missing_image_rate: 0.10
+  missing_clinical_rate: 0.25
+  hidden_dim: 24
+  epochs: 10
+  patience: 4
+  batch_size: 64
+  learning_rate: 0.003
+  modality_dropout_rate: 0.15
+  seeds: [13, 29]
+  threads: 2
+  decision_low: 0.40
+  decision_high: 0.60
