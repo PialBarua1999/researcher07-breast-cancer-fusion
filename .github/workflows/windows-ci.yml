@@ -19,6 +19,22 @@ jobs:
           python -m pip install -e '.[dev]'
       - name: Strict environment check
         run: python -m researcher07 verify
+              - name: Strict environment check
+        shell: pwsh
+        run: |
+          Write-Host "Checked-out commit"
+          git rev-parse HEAD
+
+          Write-Host "Tracked files named adapters.py"
+          git ls-files -- ':(glob)**/adapters.py'
+
+          Write-Host "Files under src/researcher07/data"
+          Get-ChildItem -LiteralPath 'src/researcher07/data' -Name -ErrorAction Continue
+
+          Write-Host "Python package location"
+          python -c "import researcher07; print('researcher07 path:', list(researcher07.__path__)); import importlib.util; print('data spec:', importlib.util.find_spec('researcher07.data'))"
+
+          python -m researcher07 verify
       - name: Run all tests
         run: python -m pytest -q
       - name: End-to-end quick validation
