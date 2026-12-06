@@ -6,10 +6,20 @@ __pycache__/
 build/
 dist/
 outputs/
-data/
+/data/
 *.pt
 *.pth
 *.ckpt
 .env
 .DS_Store
 .vscode/
+
+# Local and private artifacts
+.env.*
+!.env.example
+*.npz
+*.npy
+*.csv.bak
+coverage.xml
+.coverage
+htmlcov/
