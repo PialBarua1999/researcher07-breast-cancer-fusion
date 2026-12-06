@@ -1,41 +1,48 @@
 name: researcher07-windows-strict-ci
+
 on:
   push:
   pull_request:
   workflow_dispatch:
+
 jobs:
   tests:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/setup-python@v5
         with:
           python-version: '3.15.2'
           architecture: 'x64'
+
       - name: Install approved dependencies
         shell: pwsh
         run: |
           python -m pip install --upgrade pip
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           python -m pip install -e '.[dev]'
-      - name: Strict environment check
-        run: python -m researcher07 verify
-              - name: Strict environment check
+
+      - name: Inspect package paths
         shell: pwsh
         run: |
           Write-Host "Checked-out commit"
           git rev-parse HEAD
 
-          Write-Host "Tracked files named adapters.py"
+          Write-Host "Tracked adapters.py files"
           git ls-files -- ':(glob)**/adapters.py'
 
-          Write-Host "Files under src/researcher07/data"
-          Get-ChildItem -LiteralPath 'src/researcher07/data' -Name -ErrorAction Continue
+          Write-Host "Tracked files in the expected package"
+          git ls-files -- src/researcher07/data/
 
-          Write-Host "Python package location"
-          python -c "import researcher07; print('researcher07 path:', list(researcher07.__path__)); import importlib.util; print('data spec:', importlib.util.find_spec('researcher07.data'))"
+          Write-Host "Python package lookup"
+          python -c "import importlib.util, researcher07; print('researcher07 path:', list(researcher07.__path__)); print('data spec:', importlib.util.find_spec('researcher07.data'))"
 
-          python -m researcher07 verify
+      - name: Strict environment check
+        run: python -m researcher07 verify
+
       - name: Run all tests
         run: python -m pytest -q
+
       - name: End-to-end quick validation
         run: python -m researcher07 run-all --config configs/quick.yaml --out outputs/quick
